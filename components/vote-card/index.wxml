@@ -1,0 +1,8 @@
+<view class="vote-card">
+  <view class="vote-card__head">
+    <text class="vote-card__title">{{title}}</text>
+    <text class="vote-card__status vote-card__status--{{statusType}}">{{statusText}}</text>
+  </view>
+  <view wx:if="{{desc}}" class="vote-card__desc">{{desc}}</view>
+  <view class="vote-card__meta">{{metaText}}</view>
+</view>

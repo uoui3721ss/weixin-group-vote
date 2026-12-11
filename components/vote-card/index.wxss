@@ -1,0 +1,50 @@
+.vote-card {
+  padding: 28rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+}
+
+.vote-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.vote-card__title {
+  flex: 1;
+  margin-right: 16rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1a1a1a;
+}
+
+.vote-card__status {
+  flex-shrink: 0;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+
+.vote-card__status--open {
+  color: #07c160;
+  background-color: rgba(7, 193, 96, 0.12);
+}
+
+.vote-card__status--closed {
+  color: #8a8f99;
+  background-color: #eceef1;
+}
+
+.vote-card__desc {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #5c6370;
+  line-height: 1.5;
+}
+
+.vote-card__meta {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #8a8f99;
+}

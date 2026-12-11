@@ -1,0 +1,13 @@
+<view
+  class="option {{selected ? 'option--selected' : ''}} {{showResult ? 'option--result' : ''}} {{disabled ? 'option--disabled' : ''}}"
+  bindtap="onTap"
+>
+  <view wx:if="{{showResult}}" class="option__bar" style="width: {{percent}}%"></view>
+  <view class="option__row">
+    <view class="option__left">
+      <view wx:if="{{!showResult}}" class="option__dot {{selected ? 'option__dot--on' : ''}}"></view>
+      <text class="option__text">{{text}}</text>
+    </view>
+    <text wx:if="{{showResult}}" class="option__stat">{{count}} 票 · {{percent}}%</text>
+  </view>
+</view>
