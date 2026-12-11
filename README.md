@@ -233,6 +233,21 @@ node scripts/local-store.test.js
 
 当前实测结果：`node --check` 13 个文件全部通过，`check-paths` 无问题，`local-store.test` **34 项全部通过**。
 
+## 提交规范
+
+提交信息使用 `type(scope): 摘要` 形式，正文写清「改了什么 / 为什么」，便于回溯：
+
+| type | 用途 |
+|---|---|
+| `docs` | 文档、README 契约 |
+| `chore` | 工程配置、构建与工具链 |
+| `feat` | 新增功能，scope 取 `utils` / `services` / `components` / `pages` / `cloud` |
+| `fix` | 缺陷修复 |
+| `refactor` | 不改变行为的重构 |
+| `test` | 自检脚本与测试 |
+
+初始提交按「契约 → 配置 → 工具 → 数据层 → 组件 → 页面 → 云函数 → 自检」拆成 8 个 commit，每个 commit 只承载一个关注点，便于单独 review 与回滚。
+
 ## 常见问题
 
 ### 提示「未找到页面」或编译报错
