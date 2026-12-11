@@ -1,0 +1,30 @@
+.quick-create {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  margin-bottom: 8rpx;
+  border-radius: 20rpx;
+  background-color: rgba(7, 193, 96, 0.1);
+  color: #07c160;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.quick-create--active {
+  background-color: rgba(7, 193, 96, 0.18);
+}
+
+.quick-create__plus {
+  margin-right: 10rpx;
+  font-size: 34rpx;
+  line-height: 1;
+}
+
+.quick-create__text {
+  letter-spacing: 2rpx;
+}
+
+.card-wrap {
+  margin-bottom: 20rpx;
+}

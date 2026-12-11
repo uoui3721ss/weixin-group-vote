@@ -1,0 +1,127 @@
+<view class="page">
+  <view class="field">
+    <view class="field__label">
+      <text>投票标题</text>
+      <text class="field__count">{{title.length}}/{{limits.TITLE_MAX_LENGTH}}</text>
+    </view>
+    <input
+      class="field__input"
+      value="{{title}}"
+      maxlength="{{limits.TITLE_MAX_LENGTH}}"
+      placeholder="例如：周末团建去哪儿"
+      bindinput="onTitleInput"
+    />
+  </view>
+
+  <view class="field">
+    <view class="field__label">
+      <text>补充说明（选填）</text>
+      <text class="field__count">{{desc.length}}/{{limits.DESC_MAX_LENGTH}}</text>
+    </view>
+    <textarea
+      class="field__textarea"
+      value="{{desc}}"
+      maxlength="{{limits.DESC_MAX_LENGTH}}"
+      placeholder="投票规则、截止说明等"
+      auto-height
+      bindinput="onDescInput"
+    />
+  </view>
+
+  <view class="field">
+    <view class="field__label">
+      <text>选项</text>
+      <text class="field__count">{{options.length}}/{{limits.OPTION_MAX}}</text>
+    </view>
+    <view class="option-row" wx:for="{{options}}" wx:key="key">
+      <input
+        class="option-row__input"
+        value="{{item.text}}"
+        maxlength="{{limits.OPTION_MAX_LENGTH}}"
+        placeholder="选项 {{index + 1}}"
+        data-index="{{index}}"
+        bindinput="onOptionInput"
+      />
+      <view
+        wx:if="{{options.length > limits.OPTION_MIN}}"
+        class="option-row__del"
+        data-index="{{index}}"
+        catchtap="onRemoveOption"
+      >✕</view>
+    </view>
+    <view
+      class="add-option {{options.length >= limits.OPTION_MAX ? 'add-option--disabled' : ''}}"
+      bindtap="onAddOption"
+    >＋ 添加选项</view>
+  </view>
+
+  <view class="field">
+    <view class="switch-row">
+      <view class="switch-row__main">
+        <view class="switch-row__title">允许多选</view>
+        <view class="switch-row__hint">关闭时为单选，每人只能选 1 项</view>
+      </view>
+      <switch checked="{{multiple}}" color="#07c160" bindchange="onToggleMultiple" />
+    </view>
+
+    <view wx:if="{{multiple}}" class="switch-row">
+      <view class="switch-row__main">
+        <view class="switch-row__title">最多可选</view>
+        <view class="switch-row__hint">超出数量的选择会被拦截</view>
+      </view>
+      <picker
+        mode="selector"
+        range="{{maxChoiceRange}}"
+        value="{{maxChoiceIndex}}"
+        bindchange="onMaxChoiceChange"
+      >
+        <view class="picker-value">{{maxChoices}} 项</view>
+      </picker>
+    </view>
+
+    <view class="switch-row">
+      <view class="switch-row__main">
+        <view class="switch-row__title">设置截止时间</view>
+        <view class="switch-row__hint">到期后自动停止投票</view>
+      </view>
+      <switch checked="{{useDeadline}}" color="#07c160" bindchange="onToggleDeadline" />
+    </view>
+
+    <view wx:if="{{useDeadline}}" class="deadline-row">
+      <picker mode="date" value="{{deadlineDate}}" start="{{todayText}}" bindchange="onDateChange">
+        <view class="picker-value">{{deadlineDate}}</view>
+      </picker>
+      <picker mode="time" value="{{deadlineTime}}" bindchange="onTimeChange">
+        <view class="picker-value">{{deadlineTime}}</view>
+      </picker>
+    </view>
+
+    <view class="switch-row">
+      <view class="switch-row__main">
+        <view class="switch-row__title">匿名发起</view>
+        <view class="switch-row__hint">开启后不显示发起人昵称</view>
+      </view>
+      <switch checked="{{anonymous}}" color="#07c160" bindchange="onToggleAnonymous" />
+    </view>
+  </view>
+
+  <view class="field">
+    <view class="field__label">
+      <text>你的昵称（选填）</text>
+    </view>
+    <input
+      class="field__input"
+      type="nickname"
+      value="{{creatorName}}"
+      maxlength="12"
+      placeholder="方便群里认出是谁发起的"
+      bindinput="onNicknameInput"
+    />
+  </view>
+
+  <button
+    class="primary-btn submit-btn"
+    disabled="{{submitting}}"
+    bindtap="onSubmit"
+  >{{submitting ? '创建中…' : '创建投票'}}</button>
+</view>

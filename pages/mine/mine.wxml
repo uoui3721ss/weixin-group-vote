@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="page__header">
+    <view>
+      <view class="page__title">我的</view>
+      <view class="page__subtitle">我发起的和参与过的投票</view>
+    </view>
+    <text class="mode-tag {{mode === 'cloud' ? 'mode-tag--cloud' : ''}}">{{mode === 'cloud' ? '云开发共享' : '本机演示'}}</text>
+  </view>
+
+  <view class="card profile">
+    <view class="profile__row">
+      <text class="profile__label">昵称</text>
+      <input
+        class="profile__input"
+        type="nickname"
+        value="{{nickname}}"
+        maxlength="12"
+        placeholder="填写后会在投票中显示"
+        bindinput="onNicknameInput"
+      />
+    </view>
+    <view class="profile__row">
+      <text class="profile__label">本机标识</text>
+      <text class="profile__value">{{voterId}}</text>
+    </view>
+    <view class="profile__hint">
+      {{mode === 'cloud' ? '云端以微信 openid 识别投票人，标识仅作参考' : '本地模式下用该标识判断“是否已投票”，清除小程序缓存会重置'}}
+    </view>
+  </view>
+
+  <view class="stats">
+    <view class="stats__item">
+      <text class="stats__value">{{created.length}}</text>
+      <text class="stats__label">我发起的</text>
+    </view>
+    <view class="stats__item">
+      <text class="stats__value">{{joined.length}}</text>
+      <text class="stats__label">我参与的</text>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view
+      class="tabs__item {{tab === 'created' ? 'tabs__item--active' : ''}}"
+      data-tab="created"
+      bindtap="onSwitchTab"
+    >我发起的</view>
+    <view
+      class="tabs__item {{tab === 'joined' ? 'tabs__item--active' : ''}}"
+      data-tab="joined"
+      bindtap="onSwitchTab"
+    >我参与的</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+
+  <block wx:elif="{{error}}">
+    <view class="empty">{{error}}</view>
+    <button class="ghost-btn" bindtap="onRetry">重新加载</button>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{!list.length}}" class="empty">
+      <view>{{tab === 'created' ? '还没有发起过投票' : '还没有参与过投票'}}</view>
+      <view class="empty__hint">{{tab === 'created' ? '发起一个投票，分享到群里' : '在群里点开分享卡片即可参与'}}</view>
+      <button wx:if="{{tab === 'created'}}" class="ghost-btn empty__btn" bindtap="onGoCreate">去创建</button>
+    </view>
+
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="card-wrap"
+      data-id="{{item.id}}"
+      bindtap="onOpenDetail"
+    >
+      <vote-card
+        title="{{item.title}}"
+        desc="{{item.desc}}"
+        status-text="{{item.statusText}}"
+        status-type="{{item.statusText === '进行中' ? 'open' : 'closed'}}"
+        meta-text="{{item.metaText}}"
+      />
+    </view>
+  </block>
+</view>

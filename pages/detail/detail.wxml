@@ -1,0 +1,72 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{error}}" class="empty">{{error}}</view>
+
+  <block wx:elif="{{vote}}">
+    <view class="card">
+      <view class="detail__head">
+        <text class="detail__title">{{vote.title}}</text>
+        <text class="status-tag {{vote.isExpired ? 'status-tag--closed' : 'status-tag--open'}}">{{vote.statusText}}</text>
+      </view>
+
+      <view wx:if="{{vote.desc}}" class="detail__desc">{{vote.desc}}</view>
+
+      <view class="detail__meta">
+        <view class="detail__meta-item">发起人：{{vote.creatorName}}</view>
+        <view class="detail__meta-item">{{vote.createdText}} 发起</view>
+        <view class="detail__meta-item">规则：{{vote.ruleText}}</view>
+        <view class="detail__meta-item">
+          {{vote.deadlineText}}<text wx:if="{{!vote.isExpired}}">（{{vote.remainingText}}）</text>
+        </view>
+        <view class="detail__meta-item">已有 {{vote.voterCount}} 人参与，共 {{vote.totalCount}} 票</view>
+      </view>
+    </view>
+
+    <view class="section-title">{{showResult ? '投票结果' : '选择一个选项'}}</view>
+
+    <option-bar
+      wx:for="{{vote.options}}"
+      wx:key="id"
+      option-id="{{item.id}}"
+      text="{{item.text}}"
+      count="{{item.count}}"
+      total="{{vote.totalCount}}"
+      selected="{{selectedMap[item.id]}}"
+      show-result="{{showResult}}"
+      disabled="{{showResult || submitting}}"
+      bind:select="onSelectOption"
+    />
+
+    <view wx:if="{{!showResult}}" class="nickname-row">
+      <input
+        class="nickname-row__input"
+        type="nickname"
+        value="{{nickname}}"
+        maxlength="12"
+        placeholder="昵称（选填，方便群里认出你）"
+        bindinput="onNicknameInput"
+      />
+    </view>
+
+    <view class="actions">
+      <button
+        wx:if="{{!showResult}}"
+        class="primary-btn"
+        disabled="{{submitting}}"
+        bindtap="onSubmit"
+      >{{submitting ? '提交中…' : '提交投票'}}</button>
+
+      <view wx:else class="result-hint">
+        {{vote.hasVoted ? '你已投票，以上为实时结果' : '投票已结束，以上为最终结果'}}
+      </view>
+
+      <button class="ghost-btn share-btn" open-type="share">分享到群</button>
+
+      <button
+        wx:if="{{vote.isMine && !vote.isClosed}}"
+        class="danger-btn close-btn"
+        bindtap="onClose"
+      >结束投票</button>
+    </view>
+  </block>
+</view>

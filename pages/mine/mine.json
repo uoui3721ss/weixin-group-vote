@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "vote-card": "/components/vote-card/index"
+  },
+  "navigationBarTitleText": "我的",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

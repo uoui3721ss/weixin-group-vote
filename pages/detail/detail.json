@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "option-bar": "/components/option-bar/index"
+  },
+  "navigationBarTitleText": "投票详情",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

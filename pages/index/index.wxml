@@ -1,0 +1,66 @@
+<view class="page">
+  <view class="page__header">
+    <view>
+      <view class="page__title">群投票</view>
+      <view class="page__subtitle">发起投票，分享到群，实时看结果</view>
+    </view>
+    <text class="mode-tag {{mode === 'cloud' ? 'mode-tag--cloud' : ''}}">{{mode === 'cloud' ? '云开发共享' : '本机演示'}}</text>
+  </view>
+
+  <view class="quick-create" hover-class="quick-create--active" bindtap="onCreate">
+    <text class="quick-create__plus">＋</text>
+    <text class="quick-create__text">创建投票</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+
+  <block wx:elif="{{error}}">
+    <view class="empty">{{error}}</view>
+    <button class="ghost-btn" bindtap="onRetry">重新加载</button>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{!openVotes.length && !closedVotes.length}}" class="empty">
+      <view>还没有投票</view>
+      <view class="empty__hint">点击上方「创建投票」发起第一个投票</view>
+    </view>
+
+    <block wx:if="{{openVotes.length}}">
+      <view class="section-title">进行中（{{openVotes.length}}）</view>
+      <view
+        class="card-wrap"
+        wx:for="{{openVotes}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onOpenDetail"
+      >
+        <vote-card
+          title="{{item.title}}"
+          desc="{{item.desc}}"
+          status-text="{{item.statusText}}"
+          status-type="open"
+          meta-text="{{item.metaText}}"
+        />
+      </view>
+    </block>
+
+    <block wx:if="{{closedVotes.length}}">
+      <view class="section-title">已结束（{{closedVotes.length}}）</view>
+      <view
+        class="card-wrap"
+        wx:for="{{closedVotes}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onOpenDetail"
+      >
+        <vote-card
+          title="{{item.title}}"
+          desc="{{item.desc}}"
+          status-text="{{item.statusText}}"
+          status-type="closed"
+          meta-text="{{item.metaText}}"
+        />
+      </view>
+    </block>
+  </block>
+</view>
