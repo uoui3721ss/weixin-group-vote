@@ -1,0 +1,11 @@
+# 依赖
+node_modules/
+miniprogram_npm/
+cloudfunctions/*/node_modules/
+
+# 开发者工具本地私有配置
+project.private.config.json
+
+# 系统与日志
+.DS_Store
+*.log
